@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<script>
+    console.log("Cardápio:");
+    console.log("1 - X-burguer .......R$:15,00");
+    console.log("2 - X-salada .......R$:17,00");
+    console.log("3 - X-bacon .......R$:20,00");
+    console.log("4 - Refrigerante .......R$:6,00");
+    console.log("5 - Suco .......R$:8,00");
+
+    let produto = parseInt(prompt("Escolha o número do produto desejado:"));
+    let valor=0;
+
+    switch(produto){
+        case 1: 
+        valor=15;
+         break;
+        case 2: 
+        valor=17;
+         break;
+         case 3: 
+        valor=20;
+         break;
+         case 4: 
+        valor=6;
+         break;
+         case 5: 
+        valor=8;
+         break;
+     default:
+        console.log("Produto inválido");
+        valor=0;
+
+    }
+    if (valor>0){
+    let pagamento=prompt("A forma de pagamento será: (1) Dinheiro ou (2) Cartão?");
+    let valorFinal;
+    switch(pagamento) {
+        case "1":
+            valorFinal= valor - (valor * 0.05);
+            console.log('A forma de pagamento escolhida foi dinheiro, voce tem 5% de desconto!');
+            break;
+
+            case "2":
+            valorFinal= valor + (valor * 0.05);
+            console.log('A forma de pagamento escolhida foi Cartão, voce tem 5% de acréscimo!');
+            break;
+            default:
+                console.log("Forma de pagamento escolhida é inválida");
+                valorFinal=valor;
+    }
+       console.log('O valor do seu pedido é de R$ ${valorFinal.tofixed(2)}');
+    }
+</script>
+</body>
+</html>
